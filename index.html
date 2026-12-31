@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>RishtaSetu — Trusted Indian Matrimony</title>
+  <meta name="description" content="RishtaSetu is a modern, mobile-first matrimony web app with GitHub JSON data sync." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --maroon: #6b1d2f;
+      --maroon-dark: #4b1220;
+      --maroon-soft: #8d2940;
+      --gold: #c99a3e;
+      --gold-light: #e7c67d;
+      --ivory: #fcf8f4;
+      --surface: #ffffff;
+      --ink: #1f1719;
+      --muted: #66585c;
+      --border: #ebe0d7;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; max-width: 100%;
+      overflow-x: hidden;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-serif-royal { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .bg-maroon { background: var(--maroon); }
+    .text-maroon { color: var(--maroon); }
+    .text-gold { color: var(--gold); }
+    .border-warm { border-color: var(--border); }
+    .card-warm {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 26px rgba(75, 18, 32, 0.05);
+    }
+    .card-hover { transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease; }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(201, 154, 62, 0.55);
+      box-shadow: 0 16px 34px rgba(75, 18, 32, 0.10);
+    }
+    .btn-royal {
+      background: linear-gradient(135deg, #6b1d2f 0%, #8d2940 100%);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(107, 29, 47, 0.22);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .btn-royal:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-gold {
+      background: linear-gradient(135deg, #c99a3e 0%, #e0b965 100%);
+      color: #2f151b;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .btn-gold:hover { filter: brightness(1.04); }
+    .view { display: none; animation: fadeIn 0.25s ease both; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .demo-pulse {
+      width: 7px; height: 7px; border-radius: 999px;
+      background: #e7c67d;
+      box-shadow: 0 0 0 0 rgba(231, 198, 125, 0.8);
+      animation: dpulse 1.8s infinite;
+    }
+    @keyframes dpulse {
+      0% { box-shadow: 0 0 0 0 rgba(231, 198, 125, 0.8); }
+      70% { box-shadow: 0 0 0 7px rgba(231, 198, 125, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(231, 198, 125, 0); }
+    }
+    /* Locked Right-Side Mobile Drawer */
+    html.drawer-locked, body.drawer-locked {
+      overflow: hidden !important; overscroll-behavior: none !important; touch-action: none !important;
+    }
+    body.drawer-locked > header,
+    body.drawer-locked > main,
+    body.drawer-locked > footer,
+    body.drawer-locked > #mobileBottomNav {
+      pointer-events: none !important; user-select: none !important; -webkit-user-select: none !important;
+    }
+    #mobileDrawer { touch-action: none; overscroll-behavior: contain; }
+    #mobileDrawerPanel, #mobileDrawerPanel nav {
+      touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; will-change: transform;
+    }
+    @media (max-width: 1023px) { body { padding-bottom: 68px; } }
+    .hide-scroll::-webkit-scrollbar { display: none; }
+    .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Slim Demo Notice Banner -->
+  <div id="demoRibbon" class="bg-[#4b1220] text-white text-[11px] sm:text-xs border-b border-[#c99a3e]/30">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-8 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0 truncate">
+        <span class="demo-pulse shrink-0"></span>
+        <span class="truncate"><strong class="text-[#e7c67d] uppercase tracking-wider mr-1">Demo App</strong> Sample profiles are fictional. Data saves locally &amp; syncs to GitHub JSON.</span>
+      </div>
+      <button type="button" data-nav="sync" class="shrink-0 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-[#e7c67d] text-[10px] font-bold uppercase tracking-wider">GitHub Sync</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-warm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button type="button" data-nav="home" class="flex items-center gap-2.5 text-left whitespace-nowrap">
+        <span class="w-9 h-9 rounded-xl btn-royal flex items-center justify-center">
+          <i data-lucide="heart-handshake" class="w-5 h-5 text-[#e7c67d]"></i>
+        </span>
+        <span class="leading-tight">
+          <span class="block font-serif-royal text-2xl font-bold tracking-tight text-maroon leading-none">RishtaSetu</span>
+          <span class="block text-[9px] uppercase tracking-[0.2em] text-[#8a6d56] font-semibold">Trusted Matrimony</span>
+        </span>
+      </button>
+
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-[#534448]">
+        <button type="button" data-nav="home" class="nav-pill px-3.5 py-2 rounded-full hover:bg-[#fcf3e8] transition">Home</button>
+        <button type="button" data-nav="matches" class="nav-pill px-3.5 py-2 rounded-full hover:bg-[#fcf3e8] transition">Matches</button>
+        <button type="button" data-nav="inbox" class="nav-pill px-3.5 py-2 rounded-full hover:bg-[#fcf3e8] transition inline-flex items-center gap-1.5">
+          Interests <span id="navInboxCount" class="px-1.5 py-0.2 rounded-full bg-[#6b1d2f] text-white text-[10px] font-bold">0</span>
+        </button>
+        <button type="button" data-nav="register" class="nav-pill px-3.5 py-2 rounded-full hover:bg-[#fcf3e8] transition">Create Profile</button>
+        <button type="button" data-nav="sync" class="nav-pill px-3.5 py-2 rounded-full hover:bg-[#fcf3e8] transition inline-flex items-center gap-1.5">
+          <i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub Data
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" data-nav="register" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full btn-royal text-xs font-bold">
+          <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> Register Free
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Open Menu" class="lg:hidden w-9 h-9 rounded-full bg-[#fcf8f4] border border-warm flex items-center justify-center text-maroon">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="view active">
+      <!-- Hero -->
+      <div class="relative overflow-hidden border-b border-warm">
+        <div class="absolute inset-0">
+          <img src="assets/hero-bg.jpg" alt="Royal Indian wedding floral setting" class="w-full h-full object-cover object-center" />
+          <div class="absolute inset-0" style="background: linear-gradient(95deg, rgba(252,248,244,0.96) 0%, rgba(252,248,244,0.88) 48%, rgba(75,18,32,0.28) 100%);"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-12 sm:pb-20">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-[#c99a3e]/40 text-maroon text-[11px] font-bold uppercase tracking-[0.14em] mb-4 shadow-sm">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#c99a3e]"></i> Meaningful Connections • Privacy First
+            </span>
+            <h1 class="font-serif-royal text-4xl sm:text-6xl font-bold text-[#3f101b] leading-[1.04] mb-4">
+              Trusted matches built on values, respect &amp; family warmth.
+            </h1>
+            <p class="text-sm sm:text-base text-[#544347] leading-relaxed max-w-xl mb-7">
+              Discover compatible profiles across communities and cities. Create your profile in minutes, shortlist matches, express interest, and sync records straight to GitHub.
+            </p>
+          </div>
+
+          <!-- Quick Partner Finder Bar -->
+          <form id="heroSearchForm" class="card-warm rounded-2xl sm:rounded-3xl p-4 sm:p-5 grid grid-cols-2 lg:grid-cols-5 gap-3 max-w-5xl bg-white/95 backdrop-blur-md">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-[#7a686c] mb-1">Looking For</label>
+              <select id="hsGender" class="w-full px-3 py-2.5 rounded-xl bg-[#fcf8f4] border border-warm text-xs sm:text-sm font-semibold outline-none focus:border-[#6b1d2f]">
+                <option value="All">Everyone</option>
+                <option value="Female">Bride (Female)</option>
+                <option value="Male">Groom (Male)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-[#7a686c] mb-1">Age Group</label>
+              <select id="hsAge" class="w-full px-3 py-2.5 rounded-xl bg-[#fcf8f4] border border-warm text-xs sm:text-sm font-semibold outline-none focus:border-[#6b1d2f]">
+                <option value="all">Any Age</option>
+                <option value="21-25">21 – 25 yrs</option>
+                <option value="25-29">25 – 29 yrs</option>
+                <option value="29-40">29+ yrs</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-[#7a686c] mb-1">Religion</label>
+              <select id="hsReligion" class="w-full px-3 py-2.5 rounded-xl bg-[#fcf8f4] border border-warm text-xs sm:text-sm font-semibold outline-none focus:border-[#6b1d2f]">
+                <option value="All">All Religions</option>
+                <option value="Hindu">Hindu</option>
+                <option value="Muslim">Muslim</option>
+                <option value="Christian">Christian</option>
+                <option value="Sikh">Sikh</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-[#7a686c] mb-1">Mother Tongue</label>
+              <select id="hsLang" class="w-full px-3 py-2.5 rounded-xl bg-[#fcf8f4] border border-warm text-xs sm:text-sm font-semibold outline-none focus:border-[#6b1d2f]">
+                <option value="All">All Languages</option>
+                <option value="Assamese">Assamese</option>
+                <option value="Bengali">Bengali</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Malayalam">Malayalam</option>
+                <option value="Punjabi">Punjabi</option>
+              </select>
+            </div>
+            <button type="submit" class="col-span-2 lg:col-span-1 py-2.5 px-5 rounded-xl btn-royal text-sm font-bold flex items-center justify-center gap-2 self-end h-[42px]">
+              <i data-lucide="search" class="w-4 h-4"></i> Find Matches
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Trust Stats Strip -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 -mt-5 relative z-10">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="card-warm rounded-2xl p-4 flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-[#fdf3e1] text-[#b7862c] flex items-center justify-center shrink-0"><i data-lucide="users" class="w-5 h-5"></i></span>
+            <div><div id="statTotal" class="font-extrabold text-xl text-maroon leading-none">8</div><div class="text-[11px] text-[#6b5d61] mt-0.5">Active Profiles</div></div>
+          </div>
+          <div class="card-warm rounded-2xl p-4 flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-[#e9f7f0] text-emerald-700 flex items-center justify-center shrink-0"><i data-lucide="badge-check" class="w-5 h-5"></i></span>
+            <div><div id="statVerified" class="font-extrabold text-xl text-maroon leading-none">7</div><div class="text-[11px] text-[#6b5d61] mt-0.5">Verified (Demo)</div></div>
+          </div>
+          <div class="card-warm rounded-2xl p-4 flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-[#f9ebf0] text-[#6b1d2f] flex items-center justify-center shrink-0"><i data-lucide="heart" class="w-5 h-5"></i></span>
+            <div><div id="statShortlist" class="font-extrabold text-xl text-maroon leading-none">0</div><div class="text-[11px] text-[#6b5d61] mt-0.5">Shortlisted</div></div>
+          </div>
+          <div class="card-warm rounded-2xl p-4 flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-[#eef2ff] text-indigo-700 flex items-center justify-center shrink-0"><i data-lucide="github" class="w-5 h-5"></i></span>
+            <div><div class="font-extrabold text-base text-maroon leading-none">JSON Sync</div><div class="text-[11px] text-[#6b5d61] mt-0.5">GitHub Ready</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Matches -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-7">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold mb-1">Curated Showcase</p>
+            <h2 class="font-serif-royal text-3xl sm:text-4xl font-bold text-[#3f101b]">Featured Profiles</h2>
+          </div>
+          <button type="button" data-nav="matches" class="text-xs sm:text-sm font-bold text-maroon hover:underline inline-flex items-center gap-1">
+            Browse All Matches <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="featuredGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+
+      <!-- How It Works -->
+      <div class="bg-white border-y border-warm py-14 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold mb-1">Simple Process</p>
+          <h2 class="font-serif-royal text-3xl sm:text-4xl font-bold text-[#3f101b] mb-10">How RishtaSetu Works</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+            <div class="p-6 rounded-3xl bg-[#fcf8f4] border border-warm">
+              <div class="w-11 h-11 rounded-2xl btn-royal flex items-center justify-center mb-4"><i data-lucide="file-text" class="w-5 h-5 text-[#e7c67d]"></i></div>
+              <h3 class="font-bold text-base mb-1.5">1. Create Your Profile</h3>
+              <p class="text-xs sm:text-sm text-[#66585c] leading-relaxed">Add bio-data, education, family background, preferences, and optional photo. Saves right away.</p>
+            </div>
+            <div class="p-6 rounded-3xl bg-[#fcf8f4] border border-warm">
+              <div class="w-11 h-11 rounded-2xl btn-royal flex items-center justify-center mb-4"><i data-lucide="sliders-horizontal" class="w-5 h-5 text-[#e7c67d]"></i></div>
+              <h3 class="font-bold text-base mb-1.5">2. Filter &amp; Shortlist</h3>
+              <p class="text-xs sm:text-sm text-[#66585c] leading-relaxed">Search by age, religion, language, city, or verified badge, and shortlist your favorites.</p>
+            </div>
+            <div class="p-6 rounded-3xl bg-[#fcf8f4] border border-warm">
+              <div class="w-11 h-11 rounded-2xl btn-royal flex items-center justify-center mb-4"><i data-lucide="send" class="w-5 h-5 text-[#e7c67d]"></i></div>
+              <h3 class="font-bold text-base mb-1.5">3. Connect &amp; Sync</h3>
+              <p class="text-xs sm:text-sm text-[#66585c] leading-relaxed">Send or accept interests seamlessly, and store/backup profiles in your GitHub repository JSON.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Membership Tiers (Showcase) -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+        <div class="text-center mb-10">
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold mb-1">Concept Plans</p>
+          <h2 class="font-serif-royal text-3xl sm:text-4xl font-bold text-[#3f101b]">Membership Tiers</h2>
+          <p class="text-xs text-[#7a686c] mt-1">Showcase pricing layout — all features unlocked in this demo build.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="card-warm rounded-3xl p-6 flex flex-col">
+            <h3 class="font-bold text-lg text-maroon">Free</h3>
+            <div class="text-3xl font-extrabold mt-2 mb-4">₹0 <span class="text-xs font-medium text-[#7a686c]">/ forever</span></div>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-[#55474b] flex-1 mb-6">
+              <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Create &amp; edit profile</li>
+              <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Browse &amp; filter matches</li>
+              <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Shortlist favorites</li>
+            </ul>
+            <button type="button" data-nav="register" class="w-full py-2.5 rounded-full bg-[#fcf8f4] border border-warm text-maroon font-bold text-xs hover:border-[#6b1d2f]">Get Started</button>
+          </div>
+          <div class="rounded-3xl p-6 bg-[#6b1d2f] text-white shadow-xl flex flex-col relative overflow-hidden">
+            <span class="absolute top-4 right-4 px-2.5 py-0.5 rounded-full bg-[#e7c67d] text-[#3f101b] text-[10px] font-bold uppercase">Popular</span>
+            <h3 class="font-bold text-lg text-[#e7c67d]">Gold</h3>
+            <div class="text-3xl font-extrabold mt-2 mb-4">₹1,499 <span class="text-xs font-medium text-white/70">/ 3 mo</span></div>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-white/90 flex-1 mb-6">
+              <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-[#e7c67d] shrink-0"></i> Unlimited interests</li>
+              <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-[#e7c67d] shrink-0"></i> Contact request workflow</li>
+              <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-[#e7c67d] shrink-0"></i> Priority profile placement</li>
+            </ul>
+            <button type="button" data-nav="matches" class="w-full py-2.5 rounded-full btn-gold font-bold text-xs">Explore Demo</button>
+          </div>
+          <div class="card-warm rounded-3xl p-6 flex flex-col">
+            <h3 class="font-bold text-lg text-maroon">Assisted</h3>
+            <div class="text-3xl font-extrabold mt-2 mb-4">₹4,999 <span class="text-xs font-medium text-[#7a686c]">/ 6 mo</span></div>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-[#55474b] flex-1 mb-6">
+              <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Personalized matchmaking</li>
+              <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Manual profile verification</li>
+              <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Dedicated family coordinator</li>
+            </ul>
+            <button type="button" data-nav="sync" class="w-full py-2.5 rounded-full bg-[#fcf8f4] border border-warm text-maroon font-bold text-xs hover:border-[#6b1d2f]">View GitHub Setup</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: BROWSE MATCHES ==================== -->
+    <section id="view-matches" class="view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+          <div>
+            <h1 class="font-serif-royal text-3xl sm:text-4xl font-bold text-[#3f101b]">Browse Matches</h1>
+            <p id="matchCountText" class="text-xs sm:text-sm text-[#66585c] mt-0.5">Showing profiles</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="sortSelect" class="px-3 py-2 rounded-xl bg-white border border-warm text-xs font-semibold outline-none">
+              <option value="newest">Sort: Newest</option>
+              <option value="ageAsc">Age: Low to High</option>
+              <option value="ageDesc">Age: High to Low</option>
+            </select>
+            <button id="resetFiltersBtn" type="button" class="px-3 py-2 rounded-xl bg-white border border-warm text-xs font-semibold text-maroon hover:bg-[#fcf3e8]">Reset</button>
+          </div>
+        </div>
+
+        <!-- Filters Panel -->
+        <div class="card-warm rounded-2xl p-4 mb-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <input id="fSearch" type="text" placeholder="Search name, city, job..." class="col-span-2 sm:col-span-3 lg:col-span-2 px-3.5 py-2 rounded-xl bg-[#fcf8f4] border border-warm text-xs sm:text-sm outline-none focus:border-[#6b1d2f]" />
+          <select id="fGender" class="px-3 py-2 rounded-xl bg-[#fcf8f4] border border-warm text-xs font-semibold outline-none">
+            <option value="All">All Genders</option>
+            <option value="Female">Bride (Female)</option>
+            <option value="Male">Groom (Male)</option>
+          </select>
+          <select id="fReligion" class="px-3 py-2 rounded-xl bg-[#fcf8f4] border border-warm text-xs font-semibold outline-none">
+            <option value="All">All Religions</option>
+            <option value="Hindu">Hindu</option>
+            <option value="Muslim">Muslim</option>
+            <option value="Christian">Christian</option>
+            <option value="Sikh">Sikh</option>
+          </select>
+          <select id="fLang" class="px-3 py-2 rounded-xl bg-[#fcf8f4] border border-warm text-xs font-semibold outline-none">
+            <option value="All">All Languages</option>
+            <option value="Assamese">Assamese</option>
+            <option value="Bengali">Bengali</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Malayalam">Malayalam</option>
+            <option value="Punjabi">Punjabi</option>
+          </select>
+          <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#fcf8f4] border border-warm text-xs font-semibold cursor-pointer">
+            <input id="fVerified" type="checkbox" class="accent-[#6b1d2f]" /> Verified only
+          </label>
+        </div>
+
+        <div id="matchesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: INBOX / INTERESTS ==================== -->
+    <section id="view-inbox" class="view">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+        <h1 class="font-serif-royal text-3xl sm:text-4xl font-bold text-[#3f101b] mb-2">Interests &amp; Shortlist</h1>
+        <p class="text-xs sm:text-sm text-[#66585c] mb-6">Track everyone you shortlisted or sent an interest to. Stored locally and exportable to GitHub.</p>
+
+        <div class="flex gap-2 overflow-x-auto hide-scroll pb-2 mb-6">
+          <button type="button" data-tab="shortlist" class="inbox-tab px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap bg-[#6b1d2f] text-white">Shortlisted</button>
+          <button type="button" data-tab="sent" class="inbox-tab px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap bg-white border border-warm text-[#55474b]">Sent Interests</button>
+          <button type="button" data-tab="accepted" class="inbox-tab px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap bg-white border border-warm text-[#55474b]">Accepted (Demo)</button>
+        </div>
+
+        <div id="inboxContent" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: CREATE PROFILE ==================== -->
+    <section id="view-register" class="view">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+        <div class="mb-6">
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold mb-1">Join RishtaSetu</p>
+          <h1 class="font-serif-royal text-3xl sm:text-4xl font-bold text-[#3f101b]">Create Matrimony Profile</h1>
+          <p class="text-xs sm:text-sm text-[#66585c] mt-1">New profiles appear immediately in Matches and can be pushed or downloaded to <code>data/profiles.json</code> on GitHub.</p>
+        </div>
+
+        <form id="registerForm" class="card-warm rounded-3xl p-5 sm:p-8 space-y-5">
+          <!-- Optional Photo -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 pb-4 border-b border-warm">
+            <div id="regPhotoPreview" class="w-20 h-20 rounded-2xl bg-[#f5e6ea] text-maroon flex items-center justify-center font-serif-royal text-2xl font-bold overflow-hidden shrink-0">RS</div>
+            <div>
+              <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#fcf8f4] border border-warm text-xs font-bold text-maroon cursor-pointer hover:border-[#6b1d2f]">
+                <i data-lucide="camera" class="w-4 h-4"></i> Upload Profile Photo (Optional)
+                <input id="regPhotoInput" type="file" accept="image/*" class="hidden" />
+              </label>
+              <p class="text-[11px] text-[#7a686c] mt-1">Auto-resized to keep GitHub JSON lightweight.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="block text-xs font-bold text-[#534448]">Full Name *
+              <input id="rName" type="text" required placeholder="e.g. Priya Verma" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#fcf8f4] border border-warm text-sm outline-none focus:border-[#6b1d2f]" />
+            </label>
+            <label class="block text-xs font-bold text-[#534448]">Gender *
+              <select id="rGender" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#fcf8f4] border border-warm text-sm outline-none focus:border-[#6b1d2f]">
+                <option value="Female">Female (Bride)</option>
+                <option value="Male">Male (Groom)</option>
+              </select>
+            </label>
+            <label class="block text-xs font-bold text-[#534448]">Age *
+              <input id="rAge" type="number" min="18" max="75" required placeholder="25" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#fcf8f4] border border-warm text-sm outline-none focus:border-[#6b1d2f]" />
+            </label>
+            <label class="block text-xs font-bold text-[#534448]">Height
+              <input id="rHeight" type="text" placeholder="e.g. 5'5&quot;" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#fcf8f4] border border-warm text-sm outline-none focus:border-[#6b1d2f]" />
+            </label>
+            <label class="block text-xs font-bold text-[#534448]">Religion *
+              <select id="rReligion" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#fcf8f4] border border-warm text-sm outline-none focus:border-[#6b1d2f]">
+                <option>Hindu</option><option>Muslim</option><option>Christian</option><option>Sikh</option><option>Buddhist</option><option>Jain</option><option>Other</option>
+              </select>
+            </label>
+            <label class="block text-xs font-bold text-[#534448]">Mother Tongue *
+              <select id="rLang" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#fcf8f4] border border-warm text-sm outline-none focus:border-[#6b1d2f]">
+                <option>Assamese</option><option>Bengali</option><option>Hindi</option><option>English</option><option>Malayalam</option><option>Punjabi</option><option>Tamil</option><option>Other</option>
+              </select>
+            </label>
+            <label class="block text-xs font-bold text-[#534448]">City &amp; State *
+              <input id="rCity" type="text" required placeholder="e.g. Silchar, Assam" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#fcf8f4] border border-warm text-sm outline-none focus:border-[#6b1d2f]" />
+            </label>
+            <label class="block text-xs font-bold text-[#534448]">Marital Status
+              <select id="rMarital" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#fcf8f4] border border-warm text-sm outline-none focus:border-[#6b1d2f]">
+                <option>Never Married</option><option>Divorced</option><option>Widowed</option>
+              </select>
+            </label>
+            <label class="block text-xs font-bold text-[#534448]">Education *
+              <input id="rEdu" type="text" required placeholder="e.g. B.Tech / M.Sc. / MBA" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#fcf8f4] border border-warm text-sm outline-none focus:border-[#6b1d2f]" />
+            </label>
+            <label class="block text-xs font-bold text-[#534448]">Profession *
+              <input id="rProf" type="text" required placeholder="e.g. Software Engineer" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#fcf8f4] border border-warm text-sm outline-none focus:border-[#6b1d2f]" />
+            </label>
+            <label class="block text-xs font-bold text-[#534448]">Annual Income
+              <input id="rIncome" type="text" placeholder="e.g. ₹6 – 10 LPA" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#fcf8f4] border border-warm text-sm outline-none focus:border-[#6b1d2f]" />
+            </label>
+            <label class="block text-xs font-bold text-[#534448]">Family Type
+              <select id="rFamily" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#fcf8f4] border border-warm text-sm outline-none focus:border-[#6b1d2f]">
+                <option>Nuclear Family</option><option>Joint Family</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="block text-xs font-bold text-[#534448]">About Yourself
+            <textarea id="rAbout" rows="3" placeholder="Write a short, warm introduction..." class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#fcf8f4] border border-warm text-sm outline-none focus:border-[#6b1d2f]"></textarea>
+          </label>
+          <label class="block text-xs font-bold text-[#534448]">Partner Preferences
+            <textarea id="rPref" rows="2" placeholder="Age range, education, values, city..." class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#fcf8f4] border border-warm text-sm outline-none focus:border-[#6b1d2f]"></textarea>
+          </label>
+
+          <button type="submit" class="w-full py-3.5 rounded-full btn-royal text-sm font-bold flex items-center justify-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i> Save Profile &amp; View in Matches
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: GITHUB DATA SYNC ==================== -->
+    <section id="view-sync" class="view">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold mb-1">Database Storage</p>
+          <h1 class="font-serif-royal text-3xl sm:text-4xl font-bold text-[#3f101b]">GitHub Data Sync</h1>
+          <p class="text-xs sm:text-sm text-[#66585c] mt-1">Store, pull, and push <code>data/profiles.json</code> directly to your GitHub repository — no backend server required.</p>
+        </div>
+
+        <div class="rounded-2xl bg-[#fff8ea] border border-[#c99a3e]/40 p-4 text-xs sm:text-sm text-[#5c4314] flex gap-3">
+          <i data-lucide="shield-alert" class="w-5 h-5 text-[#c99a3e] shrink-0 mt-0.5"></i>
+          <div>
+            <strong>Security &amp; Privacy Tip:</strong> Never paste a GitHub token inside public HTML source code. This form keeps your token in <strong>temporary browser session memory only</strong> (cleared when you close the tab). For real people's private phone numbers/IDs, always use a <strong>Private GitHub repo</strong> or a real auth database like Supabase/Firebase.
+          </div>
+        </div>
+
+        <!-- Direct GitHub API Push/Pull -->
+        <div class="card-warm rounded-3xl p-5 sm:p-7 space-y-4">
+          <h2 class="font-bold text-lg flex items-center gap-2"><i data-lucide="github" class="w-5 h-5 text-maroon"></i> Connect GitHub Repository</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="block text-xs font-bold text-[#534448]">GitHub Owner / Repo
+              <input id="ghRepo" type="text" placeholder="kl733993-cmyk/rishtasetu" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#fcf8f4] border border-warm text-sm outline-none focus:border-[#6b1d2f]" />
+            </label>
+            <label class="block text-xs font-bold text-[#534448]">Branch
+              <input id="ghBranch" type="text" value="main" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#fcf8f4] border border-warm text-sm outline-none focus:border-[#6b1d2f]" />
+            </label>
+            <label class="block text-xs font-bold text-[#534448]">File Path
+              <input id="ghPath" type="text" value="data/profiles.json" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#fcf8f4] border border-warm text-sm outline-none focus:border-[#6b1d2f]" />
+            </label>
+            <label class="block text-xs font-bold text-[#534448]">Personal Access Token (Session Only)
+              <input id="ghToken" type="password" placeholder="github_pat_..." class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-[#fcf8f4] border border-warm text-sm outline-none focus:border-[#6b1d2f]" />
+            </label>
+          </div>
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <button id="ghPullBtn" type="button" class="px-5 py-2.5 rounded-full bg-[#fcf8f4] border border-warm text-maroon font-bold text-xs inline-flex items-center gap-2 hover:border-[#6b1d2f]">
+              <i data-lucide="download-cloud" class="w-4 h-4"></i> Pull from GitHub
+            </button>
+            <button id="ghPushBtn" type="button" class="px-5 py-2.5 rounded-full btn-royal font-bold text-xs inline-flex items-center gap-2">
+              <i data-lucide="upload-cloud" class="w-4 h-4"></i> Push Profiles to GitHub
+            </button>
+          </div>
+          <p id="ghStatus" class="text-xs font-semibold text-[#534448] min-h-[18px]"></p>
+        </div>
+
+        <!-- Zero-Token Manual Backup -->
+        <div class="card-warm rounded-3xl p-5 sm:p-7">
+          <h2 class="font-bold text-base mb-1.5">Manual Export / Import (No Token Needed)</h2>
+          <p class="text-xs text-[#66585c] mb-4">Download the updated <code>profiles.json</code> and drag-upload it straight into your GitHub repo's <code>data/</code> folder.</p>
+          <div class="flex flex-wrap gap-2.5">
+            <button id="exportJsonBtn" type="button" class="px-4 py-2.5 rounded-full btn-gold text-xs font-bold inline-flex items-center gap-2">
+              <i data-lucide="download" class="w-4 h-4"></i> Download profiles.json
+            </button>
+            <label class="px-4 py-2.5 rounded-full bg-[#fcf8f4] border border-warm text-maroon text-xs font-bold inline-flex items-center gap-2 cursor-pointer hover:border-[#6b1d2f]">
+              <i data-lucide="upload" class="w-4 h-4"></i> Import profiles.json
+              <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+            </label>
+            <button id="resetDemoBtn" type="button" class="px-4 py-2.5 rounded-full bg-[#fcf8f4] border border-warm text-rose-700 text-xs font-bold inline-flex items-center gap-2">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset Sample Data
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#4b1220] text-white/85 py-8 border-t border-[#c99a3e]/30 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="font-serif-royal text-xl font-bold text-[#e7c67d]">RishtaSetu</span>
+        <span class="opacity-70">&bull; Trusted Indian Matrimony Concept</span>
+      </div>
+      <p class="opacity-75 text-center sm:text-right">Demo profiles are fictional. Powered by GitHub JSON architecture.</p>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom App Nav -->
+  <nav id="mobileBottomNav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-warm grid grid-cols-5 h-16">
+    <button type="button" data-nav="home" class="mbn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-[#66585c]">
+      <i data-lucide="home" class="w-5 h-5"></i><span>Home</span>
+    </button>
+    <button type="button" data-nav="matches" class="mbn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-[#66585c]">
+      <i data-lucide="search" class="w-5 h-5"></i><span>Matches</span>
+    </button>
+    <button type="button" data-nav="register" class="mbn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-[#6b1d2f]">
+      <i data-lucide="plus-circle" class="w-5 h-5"></i><span>Create</span>
+    </button>
+    <button type="button" data-nav="inbox" class="mbn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-[#66585c]">
+      <i data-lucide="heart" class="w-5 h-5"></i><span>Interests</span>
+    </button>
+    <button type="button" data-nav="sync" class="mbn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-[#66585c]">
+      <i data-lucide="github" class="w-5 h-5"></i><span>GitHub</span>
+    </button>
+  </nav>
+
+  <!-- Right-Side Locked Mobile Drawer -->
+  <div id="mobileDrawer" aria-hidden="true" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm opacity-0 transition-opacity duration-200 flex justify-end">
+    <div id="mobileDrawerPanel" class="w-[78%] max-w-xs h-full bg-white flex flex-col justify-between p-6 translate-x-full transition-transform duration-200 shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between mb-5 pb-4 border-b border-warm">
+          <span class="font-serif-royal text-2xl font-bold text-maroon">RishtaSetu</span>
+          <button id="closeMobileDrawer" type="button" class="w-8 h-8 rounded-full bg-[#fcf8f4] border border-warm flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <nav class="flex flex-col gap-1.5 text-sm font-bold text-[#4a3c40]">
+          <button type="button" data-nav="home" class="drawer-nav text-left px-3.5 py-2.5 rounded-xl hover:bg-[#fcf3e8]">Home</button>
+          <button type="button" data-nav="matches" class="drawer-nav text-left px-3.5 py-2.5 rounded-xl hover:bg-[#fcf3e8]">Browse Matches</button>
+          <button type="button" data-nav="inbox" class="drawer-nav text-left px-3.5 py-2.5 rounded-xl hover:bg-[#fcf3e8]">Interests &amp; Shortlist</button>
+          <button type="button" data-nav="register" class="drawer-nav text-left px-3.5 py-2.5 rounded-xl hover:bg-[#fcf3e8]">Create Profile</button>
+          <button type="button" data-nav="sync" class="drawer-nav text-left px-3.5 py-2.5 rounded-xl hover:bg-[#fcf3e8]">GitHub Data Sync</button>
+        </nav>
+      </div>
+      <p class="text-[11px] text-center text-[#8a7a7e] pt-4 border-t border-warm">Swipe right to close</p>
+    </div>
+  </div>
+
+  <!-- Profile Detail Modal -->
+  <div id="profileModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl border border-warm">
+      <div id="profileModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (replaces alert) -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] px-5 py-2.5 rounded-full bg-[#3f101b] text-white text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-200 border border-[#c99a3e]/40"></div>
+
+  <script>
+  (function () {
+    const FALLBACK_PROFILES = [{"id": "RS-1001", "name": "Ananya Dutta", "gender": "Female", "age": 25, "height": "5'4\"", "religion": "Hindu", "motherTongue": "Assamese", "maritalStatus": "Never Married", "city": "Guwahati, Assam", "education": "M.Sc. Biotechnology", "profession": "Research Associate", "income": "₹6 – 9 LPA", "diet": "Non-Veg", "familyType": "Nuclear Family", "about": "Warm, family-oriented, and curious about travel and books. Looking for a kind, grounded partner who values mutual respect and career growth.", "preferences": "Age 25–30, Well-educated, Assam or Metro cities, Respectful family values.", "verified": true, "featured": true, "accent": "#8b263e", "createdAt": "2026-12-20"}, {"id": "RS-1002", "name": "Rohan Sharma", "gender": "Male", "age": 28, "height": "5'10\"", "religion": "Hindu", "motherTongue": "Hindi", "maritalStatus": "Never Married", "city": "Bengaluru, Karnataka", "education": "B.Tech Computer Science", "profession": "Software Engineer", "income": "₹15 – 20 LPA", "diet": "Vegetarian", "familyType": "Joint Family", "about": "Passionate about technology, weekend treks, and cooking. Hoping to meet a cheerful, understanding life partner to build a joyful home together.", "preferences": "Age 23–28, Educated, Family-loving, Open to relocating to Bengaluru.", "verified": true, "featured": true, "accent": "#1f4e5f", "createdAt": "2026-12-22"}, {"id": "RS-1003", "name": "Farhana Ahmed", "gender": "Female", "age": 24, "height": "5'3\"", "religion": "Muslim", "motherTongue": "Bengali", "maritalStatus": "Never Married", "city": "Silchar, Assam", "education": "MBA Finance", "profession": "Banking Officer", "income": "₹7 – 10 LPA", "diet": "Halal / Non-Veg", "familyType": "Nuclear Family", "about": "Balanced, ambitious, and deeply connected to family traditions. Enjoy photography, tea evenings, and meaningful conversations.", "preferences": "Age 25–30, Stable career, Respectful & supportive family background.", "verified": true, "featured": true, "accent": "#6b1d2f", "createdAt": "2026-12-23"}, {"id": "RS-1004", "name": "Arjun Nair", "gender": "Male", "age": 29, "height": "5'11\"", "religion": "Christian", "motherTongue": "Malayalam", "maritalStatus": "Never Married", "city": "Kochi, Kerala", "education": "MS Data Analytics", "profession": "Product Analyst", "income": "₹12 – 18 LPA", "diet": "Non-Veg", "familyType": "Nuclear Family", "about": "Easy-going, loves classical music and coastal road trips. Looking for a warm-hearted partner with a good sense of humor.", "preferences": "Age 24–29, Career-friendly mindset, Kind and communicative.", "verified": true, "featured": false, "accent": "#2d5a4c", "createdAt": "2026-12-24"}, {"id": "RS-1005", "name": "Meera Sen", "gender": "Female", "age": 26, "height": "5'5\"", "religion": "Hindu", "motherTongue": "Bengali", "maritalStatus": "Never Married", "city": "Kolkata, West Bengal", "education": "B.Arch Architecture", "profession": "Interior Architect", "income": "₹8 – 12 LPA", "diet": "Non-Veg", "familyType": "Nuclear Family", "about": "Creative soul who enjoys art galleries, heritage architecture, and quiet Sunday mornings. Looking for a thoughtful, supportive companion.", "preferences": "Age 26–32, Appreciates arts & family, Kolkata / Northeast / Metro.", "verified": true, "featured": true, "accent": "#7c3f2c", "createdAt": "2026-12-26"}, {"id": "RS-1006", "name": "Kabir Singh Gill", "gender": "Male", "age": 27, "height": "6'0\"", "religion": "Sikh", "motherTongue": "Punjabi", "maritalStatus": "Never Married", "city": "Chandigarh", "education": "CA (Chartered Accountant)", "profession": "Financial Consultant", "income": "₹14 – 22 LPA", "diet": "Vegetarian", "familyType": "Joint Family", "about": "Disciplined, cheerful, and deeply respectful of elders. Enjoy fitness, long drives, and hosting family dinners.", "preferences": "Age 22–27, Warm personality, Strong family values.", "verified": false, "featured": false, "accent": "#5b3a66", "createdAt": "2026-12-27"}, {"id": "RS-1007", "name": "Zoya Siddiqui", "gender": "Female", "age": 25, "height": "5'4\"", "religion": "Muslim", "motherTongue": "Hindi", "maritalStatus": "Never Married", "city": "Lucknow, Uttar Pradesh", "education": "M.A. English Literature", "profession": "Assistant Lecturer", "income": "₹5 – 8 LPA", "diet": "Halal / Non-Veg", "familyType": "Joint Family", "about": "Polite, thoughtful, and passionate about teaching and classic poetry. Seeking an honest, family-oriented life partner.", "preferences": "Age 25–30, Educated, Respectful and peaceful household.", "verified": true, "featured": false, "accent": "#4c3554", "createdAt": "2026-12-28"}, {"id": "RS-1008", "name": "Devajit Kalita", "gender": "Male", "age": 30, "height": "5'9\"", "religion": "Hindu", "motherTongue": "Assamese", "maritalStatus": "Never Married", "city": "Guwahati, Assam", "education": "MBBS, MD", "profession": "Resident Doctor", "income": "₹12 – 16 LPA", "diet": "Non-Veg", "familyType": "Nuclear Family", "about": "Dedicated physician who believes in calm communication and strong family bonds. Loves Assamese music and football.", "preferences": "Age 24–29, Understanding of medical schedule, Assam preferred.", "verified": true, "featured": false, "accent": "#1e4b52", "createdAt": "2026-12-29"}];
+    const STORE_PROFILES = 'rishtasetu_profiles_v1';
+    const STORE_STATE = 'rishtasetu_state_v1';
+    const STORE_GH = 'rishtasetu_gh_cfg_v1';
+    // Paste your deployed Cloudflare Worker URL below so EVERY visitor sees & submits live GitHub profiles:
+    const BACKEND_API_URL = ''; // e.g. 'https://rishtasetu-api.yourname.workers.dev'
+
+    let profiles = [];
+    let appState = { shortlist: [], sent: [], accepted: ['RS-1001'] };
+    let currentView = 'home';
+    let inboxTab = 'shortlist';
+    let uploadedPhotoData = '';
+    let pushedOverlay = false, skipPop = false, savedY = 0;
+
+    try {
+      const s = localStorage.getItem(STORE_STATE);
+      if (s) appState = JSON.parse(s);
+    } catch (e) {}
+
+    function saveLocalProfiles() {
+      try { localStorage.setItem(STORE_PROFILES, JSON.stringify(profiles)); } catch (e) {}
+    }
+    function saveLocalState() {
+      try { localStorage.setItem(STORE_STATE, JSON.stringify(appState)); } catch (e) {}
+    }
+
+    function esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function initials(name) {
+      return String(name || 'RS').split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
+    }
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.opacity = '1';
+      clearTimeout(toast._tm);
+      toast._tm = setTimeout(() => { t.style.opacity = '0'; }, 2600);
+    }
+
+    // Load profiles: localStorage -> ./data/profiles.json -> embedded fallback
+    async function initProfiles() {
+      if (BACKEND_API_URL) {
+        try {
+          const live = await fetch(BACKEND_API_URL.replace(/\/$/, '') + '/profiles');
+          if (live.ok) {
+            const j = await live.json();
+            if (Array.isArray(j.profiles)) { profiles = j.profiles; saveLocalProfiles(); renderAll(); return; }
+          }
+        } catch (e) {}
+      }
+      try {
+        const local = localStorage.getItem(STORE_PROFILES);
+        if (local) {
+          const parsed = JSON.parse(local);
+          if (Array.isArray(parsed) && parsed.length) { profiles = parsed; renderAll(); return; }
+        }
+      } catch (e) {}
+      try {
+        const res = await fetch('data/profiles.json');
+        if (res.ok) {
+          const json = await res.json();
+          if (Array.isArray(json.profiles)) { profiles = json.profiles; saveLocalProfiles(); renderAll(); return; }
+        }
+      } catch (e) {}
+      profiles = JSON.parse(JSON.stringify(FALLBACK_PROFILES));
+      saveLocalProfiles();
+      renderAll();
+    }
+
+    function navigate(view) {
+      closeDrawer(true);
+      closeModal(true);
+      currentView = view;
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + view);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-pill').forEach(b => {
+        const active = b.dataset.nav === view;
+        b.classList.toggle('bg-[#6b1d2f]', active);
+        b.classList.toggle('text-white', active);
+      });
+      document.querySelectorAll('.mbn').forEach(b => {
+        const active = b.dataset.nav === view;
+        b.classList.toggle('text-[#6b1d2f]', active);
+        b.classList.toggle('text-[#66585c]', !active);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
+    }
+
+    function profileAvatar(p, cls = 'h-48') {
+      if (p.photo) {
+        return `<img src="${esc(p.photo)}" alt="${esc(p.name)}" class="w-full ${cls} object-cover object-top" />`;
+      }
+      const bg = p.accent || '#6b1d2f';
+      return `
+        <div class="w-full ${cls} flex flex-col items-center justify-center relative overflow-hidden" style="background: linear-gradient(145deg, ${bg}, #3a101b);">
+          <div class="w-20 h-20 rounded-full bg-white/15 border border-[#e7c67d]/50 flex items-center justify-center text-[#e7c67d] font-serif-royal text-3xl font-bold shadow-inner">
+            ${esc(initials(p.name))}
+          </div>
+          <span class="mt-2.5 text-[10px] font-bold uppercase tracking-[0.18em] text-white/75">${esc(p.gender)} &bull; ${esc(p.id)}</span>
+        </div>`;
+    }
+
+    function cardHTML(p) {
+      const isShort = appState.shortlist.includes(p.id);
+      const isSent = appState.sent.includes(p.id);
+      const isAcc = appState.accepted.includes(p.id);
+      return `
+        <article class="card-warm card-hover rounded-3xl overflow-hidden flex flex-col">
+          <div class="relative cursor-pointer" data-open="${esc(p.id)}">
+            ${profileAvatar(p, 'h-44')}
+            <div class="absolute top-3 left-3 flex gap-1.5">
+              ${p.verified ? `<span class="px-2 py-0.5 rounded-full bg-white/95 text-emerald-700 text-[10px] font-bold inline-flex items-center gap-1 shadow-sm"><i data-lucide="badge-check" class="w-3 h-3"></i> Verified</span>` : ''}
+            </div>
+            <button type="button" data-short="${esc(p.id)}" aria-label="Shortlist"
+              class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 flex items-center justify-center shadow-sm transition ${isShort ? 'text-rose-600' : 'text-[#66585c] hover:text-rose-600'}">
+              <i data-lucide="heart" class="w-4 h-4 ${isShort ? 'fill-current' : ''}"></i>
+            </button>
+          </div>
+          <div class="p-4 flex-1 flex flex-col">
+            <div class="cursor-pointer flex-1" data-open="${esc(p.id)}">
+              <h3 class="font-bold text-base text-[#2b151a] leading-snug">${esc(p.name)}</h3>
+              <p class="text-xs text-[#6e5d61] mt-0.5">${esc(p.age)} yrs &bull; ${esc(p.height || '')} &bull; ${esc(p.religion)}</p>
+              <div class="mt-2.5 space-y-1 text-[11.5px] text-[#534448]">
+                <div class="flex items-center gap-1.5 truncate"><i data-lucide="briefcase" class="w-3.5 h-3.5 text-[#c99a3e] shrink-0"></i><span class="truncate">${esc(p.profession)}</span></div>
+                <div class="flex items-center gap-1.5 truncate"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#c99a3e] shrink-0"></i><span class="truncate">${esc(p.city)}</span></div>
+                <div class="flex items-center gap-1.5 truncate"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#c99a3e] shrink-0"></i><span class="truncate">${esc(p.education)}</span></div>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-warm flex gap-2">
+              <button type="button" data-open="${esc(p.id)}" class="px-3 py-2 rounded-xl bg-[#fcf8f4] border border-warm text-xs font-bold text-maroon hover:border-[#6b1d2f]">View</button>
+              <button type="button" data-interest="${esc(p.id)}"
+                class="flex-1 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1 transition ${isAcc ? 'bg-emerald-600 text-white' : isSent ? 'bg-[#f5e6ea] text-maroon' : 'btn-royal'}">
+                ${isAcc ? 'Accepted ✓' : isSent ? 'Interest Sent' : 'Send Interest'}
+              </button>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function wireCardActions(container) {
+      container.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', () => openProfileModal(el.dataset.open)));
+      container.querySelectorAll('[data-short]').forEach(btn => btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const id = btn.dataset.short;
+        if (appState.shortlist.includes(id)) {
+          appState.shortlist = appState.shortlist.filter(x => x !== id);
+          toast('Removed from shortlist');
+        } else {
+          appState.shortlist.push(id);
+          toast('Added to shortlist ♥');
+        }
+        saveLocalState(); renderAll();
+      }));
+      container.querySelectorAll('[data-interest]').forEach(btn => btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const id = btn.dataset.interest;
+        if (appState.accepted.includes(id)) { toast('Match already accepted!'); return; }
+        if (appState.sent.includes(id)) {
+          appState.sent = appState.sent.filter(x => x !== id);
+          toast('Interest withdrawn');
+        } else {
+          appState.sent.push(id);
+          toast('Interest sent successfully!');
+        }
+        saveLocalState(); renderAll();
+      }));
+    }
+
+    function getFilteredMatches() {
+      const q = (document.getElementById('fSearch').value || '').trim().toLowerCase();
+      const g = document.getElementById('fGender').value;
+      const r = document.getElementById('fReligion').value;
+      const l = document.getElementById('fLang').value;
+      const v = document.getElementById('fVerified').checked;
+      const sort = document.getElementById('sortSelect').value;
+
+      let list = profiles.filter(p => {
+        if (g !== 'All' && p.gender !== g) return false;
+        if (r !== 'All' && p.religion !== r) return false;
+        if (l !== 'All' && p.motherTongue !== l) return false;
+        if (v && !p.verified) return false;
+        if (q) {
+          const hay = `${p.name} ${p.city} ${p.profession} ${p.education} ${p.religion} ${p.motherTongue}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (sort === 'ageAsc') list.sort((a, b) => a.age - b.age);
+      else if (sort === 'ageDesc') list.sort((a, b) => b.age - a.age);
+      else list.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+      return list;
+    }
+
+    function renderAll() {
+      document.getElementById('statTotal').textContent = profiles.length;
+      document.getElementById('statVerified').textContent = profiles.filter(p => p.verified).length;
+      document.getElementById('statShortlist').textContent = appState.shortlist.length;
+      document.getElementById('navInboxCount').textContent = appState.shortlist.length + appState.sent.length;
+
+      // Featured on Home
+      const feat = profiles.filter(p => p.featured).slice(0, 4);
+      const fg = document.getElementById('featuredGrid');
+      fg.innerHTML = (feat.length ? feat : profiles.slice(0, 4)).map(cardHTML).join('');
+      wireCardActions(fg);
+
+      // Matches Grid
+      const mg = document.getElementById('matchesGrid');
+      const filtered = getFilteredMatches();
+      document.getElementById('matchCountText').textContent = `Showing ${filtered.length} of ${profiles.length} profiles`;
+      mg.innerHTML = filtered.length
+        ? filtered.map(cardHTML).join('')
+        : `<div class="col-span-full card-warm rounded-3xl p-10 text-center text-sm text-[#66585c]">No matching profiles found. Try resetting filters.</div>`;
+      wireCardActions(mg);
+
+      // Inbox Tabs
+      document.querySelectorAll('.inbox-tab').forEach(b => {
+        const active = b.dataset.tab === inboxTab;
+        b.className = `inbox-tab px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap ${active ? 'bg-[#6b1d2f] text-white' : 'bg-white border border-warm text-[#55474b]'}`;
+      });
+      const ids = appState[inboxTab] || [];
+      const items = profiles.filter(p => ids.includes(p.id));
+      const ic = document.getElementById('inboxContent');
+      ic.innerHTML = items.length
+        ? items.map(cardHTML).join('')
+        : `<div class="col-span-full card-warm rounded-3xl p-10 text-center text-sm text-[#66585c]">Nothing here yet. Browse matches to shortlist or send an interest.</div>`;
+      wireCardActions(ic);
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Profile Modal
+    const pModal = document.getElementById('profileModal');
+    const pBody = document.getElementById('profileModalBody');
+    function openProfileModal(id) {
+      const p = profiles.find(x => x.id === id);
+      if (!p) return;
+      const isShort = appState.shortlist.includes(p.id);
+      const isSent = appState.sent.includes(p.id);
+      pBody.innerHTML = `
+        <div class="relative">
+          ${profileAvatar(p, 'h-56 sm:h-64 rounded-t-3xl')}
+          <button id="closeModalBtn" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/95 text-maroon flex items-center justify-center shadow-md">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div class="p-6 sm:p-7 space-y-5">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="font-serif-royal text-3xl font-bold text-[#3f101b]">${esc(p.name)}</h2>
+              ${p.verified ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold inline-flex items-center gap-1"><i data-lucide="badge-check" class="w-3 h-3"></i> Verified</span>` : ''}
+            </div>
+            <p class="text-xs sm:text-sm text-[#66585c] mt-0.5">${esc(p.id)} &bull; ${esc(p.age)} yrs &bull; ${esc(p.height || '—')} &bull; ${esc(p.maritalStatus)}</p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-[#fcf8f4] border border-warm"><span class="block text-[#8a7579]">Religion</span><strong class="text-sm">${esc(p.religion)}</strong></div>
+            <div class="p-3 rounded-xl bg-[#fcf8f4] border border-warm"><span class="block text-[#8a7579]">Language</span><strong class="text-sm">${esc(p.motherTongue)}</strong></div>
+            <div class="p-3 rounded-xl bg-[#fcf8f4] border border-warm"><span class="block text-[#8a7579]">Location</span><strong class="text-sm">${esc(p.city)}</strong></div>
+            <div class="p-3 rounded-xl bg-[#fcf8f4] border border-warm"><span class="block text-[#8a7579]">Education</span><strong class="text-sm">${esc(p.education)}</strong></div>
+            <div class="p-3 rounded-xl bg-[#fcf8f4] border border-warm"><span class="block text-[#8a7579]">Profession</span><strong class="text-sm">${esc(p.profession)}</strong></div>
+            <div class="p-3 rounded-xl bg-[#fcf8f4] border border-warm"><span class="block text-[#8a7579]">Income</span><strong class="text-sm">${esc(p.income || 'Not shared')}</strong></div>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-gold mb-1">About</h3>
+            <p class="text-sm text-[#4a3c40] leading-relaxed">${esc(p.about || 'No bio added yet.')}</p>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-gold mb-1">Partner Preferences</h3>
+            <p class="text-sm text-[#4a3c40] leading-relaxed">${esc(p.preferences || 'Open to compatible matches.')}</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <button id="modalShortBtn" type="button" class="px-5 py-2.5 rounded-full bg-[#fcf8f4] border border-warm text-maroon font-bold text-xs inline-flex items-center gap-1.5">
+              <i data-lucide="heart" class="w-4 h-4 ${isShort ? 'fill-current text-rose-600' : ''}"></i> ${isShort ? 'Shortlisted' : 'Shortlist'}
+            </button>
+            <button id="modalIntBtn" type="button" class="flex-1 py-2.5 rounded-full btn-royal font-bold text-xs">
+              ${isSent ? 'Interest Sent ✓' : 'Send Interest'}
+            </button>
+          </div>
+        </div>`;
+      pModal.classList.remove('hidden'); pModal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+      if (!pushedOverlay) { try { history.pushState({ ov: 'modal' }, '', location.href); pushedOverlay = true; } catch (e) {} }
+      document.getElementById('closeModalBtn').addEventListener('click', () => closeModal(false));
+      document.getElementById('modalShortBtn').addEventListener('click', () => {
+        appState.shortlist = appState.shortlist.includes(p.id) ? appState.shortlist.filter(x => x !== p.id) : [...appState.shortlist, p.id];
+        saveLocalState(); renderAll(); openProfileModal(p.id);
+      });
+      document.getElementById('modalIntBtn').addEventListener('click', () => {
+        if (!appState.sent.includes(p.id)) appState.sent.push(p.id);
+        saveLocalState(); renderAll(); toast('Interest sent!'); closeModal(false);
+      });
+    }
+    function closeModal(noPop) {
+      if (pModal.classList.contains('hidden')) return;
+      const pop = !noPop && pushedOverlay; pushedOverlay = false;
+      pModal.classList.add('hidden'); pModal.classList.remove('flex');
+      if (pop) { skipPop = true; try { history.back(); } catch (e) { skipPop = false; } }
+    }
+    pModal.addEventListener('click', e => { if (e.target === pModal) closeModal(false); });
+
+    // Register Photo Upload (resized JPEG dataURL)
+    document.getElementById('regPhotoInput').addEventListener('change', e => {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const im = new Image();
+        im.onload = () => {
+          const c = document.createElement('canvas');
+          const size = 280;
+          c.width = size; c.height = size;
+          const ctx = c.getContext('2d');
+          const s = Math.min(im.width, im.height);
+          ctx.drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, size, size);
+          uploadedPhotoData = c.toDataURL('image/jpeg', 0.72);
+          document.getElementById('regPhotoPreview').innerHTML = `<img src="${uploadedPhotoData}" class="w-full h-full object-cover" />`;
+        };
+        im.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Register Form
+    document.getElementById('registerForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const newProf = {
+        id: 'RS-' + (1001 + profiles.length),
+        name: document.getElementById('rName').value.trim(),
+        gender: document.getElementById('rGender').value,
+        age: Number(document.getElementById('rAge').value),
+        height: document.getElementById('rHeight').value.trim() || "5'5\"",
+        religion: document.getElementById('rReligion').value,
+        motherTongue: document.getElementById('rLang').value,
+        maritalStatus: document.getElementById('rMarital').value,
+        city: document.getElementById('rCity').value.trim(),
+        education: document.getElementById('rEdu').value.trim(),
+        profession: document.getElementById('rProf').value.trim(),
+        income: document.getElementById('rIncome').value.trim() || 'Not shared',
+        familyType: document.getElementById('rFamily').value,
+        about: document.getElementById('rAbout').value.trim(),
+        preferences: document.getElementById('rPref').value.trim(),
+        photo: uploadedPhotoData || '',
+        verified: false,
+        featured: true,
+        accent: document.getElementById('rGender').value === 'Female' ? '#8b263e' : '#1f4e5f',
+        createdAt: new Date().toISOString().slice(0, 10)
+      };
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      if (BACKEND_API_URL) {
+        submitBtn.disabled = true; submitBtn.textContent = 'Saving to GitHub...';
+        fetch(BACKEND_API_URL.replace(/\/$/, '') + '/profiles', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(newProf)
+        })
+          .then(r => r.json().then(d => ({ ok: r.ok, d })))
+          .then(({ ok, d }) => {
+            if (!ok) throw new Error(d.error || 'Upload failed');
+            profiles.unshift(d.profile || newProf);
+            saveLocalProfiles();
+            e.target.reset(); uploadedPhotoData = '';
+            document.getElementById('regPhotoPreview').textContent = 'RS';
+            toast('Saved live to GitHub! Visible to everyone.');
+            navigate('matches');
+          })
+          .catch(err => toast('GitHub save failed: ' + err.message))
+          .finally(() => { submitBtn.disabled = false; submitBtn.textContent = 'Save Profile & View in Matches'; });
+        return;
+      }
+      profiles.unshift(newProf);
+      saveLocalProfiles();
+      e.target.reset();
+      uploadedPhotoData = '';
+      document.getElementById('regPhotoPreview').textContent = 'RS';
+      toast('Profile saved locally! Connect Worker URL for public multi-user sync.');
+      navigate('matches');
+    });
+
+    // GitHub Sync Controls (token stays in sessionStorage only!)
+    const ghRepo = document.getElementById('ghRepo');
+    const ghBranch = document.getElementById('ghBranch');
+    const ghPath = document.getElementById('ghPath');
+    const ghToken = document.getElementById('ghToken');
+    const ghStatus = document.getElementById('ghStatus');
+    try {
+      const cfg = JSON.parse(localStorage.getItem(STORE_GH) || '{}');
+      if (cfg.repo) ghRepo.value = cfg.repo;
+      if (cfg.branch) ghBranch.value = cfg.branch;
+      if (cfg.path) ghPath.value = cfg.path;
+      const tok = sessionStorage.getItem('rs_gh_tok');
+      if (tok) ghToken.value = tok;
+    } catch (e) {}
+    function saveGhMeta() {
+      try {
+        localStorage.setItem(STORE_GH, JSON.stringify({ repo: ghRepo.value.trim(), branch: ghBranch.value.trim() || 'main', path: ghPath.value.trim() || 'data/profiles.json' }));
+        if (ghToken.value.trim()) sessionStorage.setItem('rs_gh_tok', ghToken.value.trim());
+      } catch (e) {}
+    }
+    function b64EncodeUnicode(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+    function b64DecodeUnicode(str) {
+      return decodeURIComponent(escape(atob(str.replace(/\s/g, ''))));
+    }
+    document.getElementById('ghPullBtn').addEventListener('click', async () => {
+      saveGhMeta();
+      const repo = ghRepo.value.trim(), branch = ghBranch.value.trim() || 'main', path = ghPath.value.trim() || 'data/profiles.json', tok = ghToken.value.trim();
+      if (!repo) { ghStatus.textContent = 'Enter owner/repo first.'; ghStatus.className = 'text-xs font-semibold text-rose-700'; return; }
+      ghStatus.textContent = 'Fetching from GitHub...'; ghStatus.className = 'text-xs font-semibold text-[#534448]';
+      try {
+        const headers = { Accept: 'application/vnd.github+json' };
+        if (tok) headers.Authorization = 'Bearer ' + tok;
+        const r = await fetch(`https://api.github.com/repos/${repo}/contents/${path}?ref=${branch}`, { headers });
+        if (!r.ok) throw new Error('GitHub HTTP ' + r.status);
+        const data = await r.json();
+        const json = JSON.parse(b64DecodeUnicode(data.content));
+        if (Array.isArray(json.profiles)) {
+          profiles = json.profiles; saveLocalProfiles(); renderAll();
+          ghStatus.textContent = `Pulled ${profiles.length} profiles from ${repo}!`; ghStatus.className = 'text-xs font-semibold text-emerald-700';
+          toast('Synced from GitHub!');
+        } else throw new Error('JSON must have a "profiles" array.');
+      } catch (err) {
+        ghStatus.textContent = 'Pull failed: ' + err.message; ghStatus.className = 'text-xs font-semibold text-rose-700';
+      }
+    });
+    document.getElementById('ghPushBtn').addEventListener('click', async () => {
+      saveGhMeta();
+      const repo = ghRepo.value.trim(), branch = ghBranch.value.trim() || 'main', path = ghPath.value.trim() || 'data/profiles.json', tok = ghToken.value.trim();
+      if (!repo || !tok) { ghStatus.textContent = 'Enter owner/repo and a temporary GitHub token to push.'; ghStatus.className = 'text-xs font-semibold text-rose-700'; return; }
+      ghStatus.textContent = 'Pushing to GitHub...'; ghStatus.className = 'text-xs font-semibold text-[#534448]';
+      try {
+        const headers = { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' };
+        let sha;
+        const getR = await fetch(`https://api.github.com/repos/${repo}/contents/${path}?ref=${branch}`, { headers });
+        if (getR.ok) { const existing = await getR.json(); sha = existing.sha; }
+        const payload = JSON.stringify({ brand: 'RishtaSetu', updatedAt: new Date().toISOString().slice(0, 10), profiles }, null, 2);
+        const body = { message: 'Update RishtaSetu profiles via web app', content: b64EncodeUnicode(payload), branch };
+        if (sha) body.sha = sha;
+        const putR = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, { method: 'PUT', headers, body: JSON.stringify(body) });
+        if (!putR.ok) throw new Error('GitHub HTTP ' + putR.status);
+        ghStatus.textContent = `Successfully pushed ${profiles.length} profiles to ${repo}/${path}!`; ghStatus.className = 'text-xs font-semibold text-emerald-700';
+        toast('Pushed to GitHub!');
+      } catch (err) {
+        ghStatus.textContent = 'Push failed: ' + err.message; ghStatus.className = 'text-xs font-semibold text-rose-700';
+      }
+    });
+
+    // Manual Export / Import / Reset
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ brand: 'RishtaSetu', updatedAt: new Date().toISOString().slice(0, 10), profiles }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'profiles.json';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      toast('Downloaded profiles.json');
+    });
+    document.getElementById('importJsonInput').addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const j = JSON.parse(ev.target.result);
+          const list = Array.isArray(j) ? j : j.profiles;
+          if (!Array.isArray(list)) throw new Error('Invalid JSON structure');
+          profiles = list; saveLocalProfiles(); renderAll();
+          toast(`Imported ${profiles.length} profiles!`);
+        } catch (err) { toast('Import error: ' + err.message); }
+      };
+      r.readAsText(f);
+    });
+    document.getElementById('resetDemoBtn').addEventListener('click', () => {
+      profiles = JSON.parse(JSON.stringify(FALLBACK_PROFILES));
+      appState = { shortlist: [], sent: [], accepted: ['RS-1001'] };
+      saveLocalProfiles(); saveLocalState(); renderAll();
+      toast('Sample profiles restored.');
+    });
+
+    // Wire Navigation & Filters
+    document.querySelectorAll('[data-nav]').forEach(btn => btn.addEventListener('click', () => navigate(btn.dataset.nav)));
+    document.getElementById('heroSearchForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('fGender').value = document.getElementById('hsGender').value;
+      document.getElementById('fReligion').value = document.getElementById('hsReligion').value;
+      document.getElementById('fLang').value = document.getElementById('hsLang').value;
+      navigate('matches');
+    });
+    ['fSearch', 'fGender', 'fReligion', 'fLang', 'fVerified', 'sortSelect'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderAll);
+      document.getElementById(id).addEventListener('change', renderAll);
+    });
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      document.getElementById('fSearch').value = '';
+      document.getElementById('fGender').value = 'All';
+      document.getElementById('fReligion').value = 'All';
+      document.getElementById('fLang').value = 'All';
+      document.getElementById('fVerified').checked = false;
+      renderAll();
+    });
+    document.querySelectorAll('.inbox-tab').forEach(b => b.addEventListener('click', () => { inboxTab = b.dataset.tab; renderAll(); }));
+
+    // Strict Right-Side Locked Mobile Drawer + Swipe-Right Close
+    const drawer = document.getElementById('mobileDrawer');
+    const panel = document.getElementById('mobileDrawerPanel');
+    function lock() { savedY = window.scrollY || 0; document.documentElement.classList.add('drawer-locked'); document.body.classList.add('drawer-locked'); }
+    function unlock() { document.documentElement.classList.remove('drawer-locked'); document.body.classList.remove('drawer-locked'); window.scrollTo({ top: savedY, behavior: 'auto' }); }
+    function openDrawer() {
+      drawer.classList.remove('hidden'); drawer.setAttribute('aria-hidden', 'false');
+      panel.style.transform = ''; panel.style.transition = ''; drawer.style.opacity = ''; lock();
+      if (!pushedOverlay) { try { history.pushState({ ov: 'drawer' }, '', location.href); pushedOverlay = true; } catch (e) {} }
+      requestAnimationFrame(() => { drawer.classList.remove('opacity-0'); panel.classList.remove('translate-x-full'); });
+    }
+    function closeDrawer(noPop) {
+      if (drawer.classList.contains('hidden')) return;
+      const pop = !noPop && pushedOverlay; pushedOverlay = false;
+      panel.style.transform = ''; panel.style.transition = ''; drawer.style.opacity = '';
+      drawer.classList.add('opacity-0'); panel.classList.add('translate-x-full');
+      drawer.setAttribute('aria-hidden', 'true'); unlock();
+      setTimeout(() => { if (drawer.getAttribute('aria-hidden') === 'true') drawer.classList.add('hidden'); }, 210);
+      if (pop) { skipPop = true; try { history.back(); } catch (e) { skipPop = false; } }
+    }
+    document.getElementById('mobileMenuBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeMobileDrawer').addEventListener('click', () => closeDrawer(false));
+    drawer.addEventListener('click', e => { if (e.target === drawer) closeDrawer(false); });
+    drawer.addEventListener('touchmove', e => { if (!panel.querySelector('nav').contains(e.target)) e.preventDefault(); }, { passive: false });
+    let tx = 0, ty = 0, tt = 0, sw = false, lx = 0;
+    panel.addEventListener('touchstart', e => { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now(); lx = 0; sw = false; } }, { passive: true });
+    panel.addEventListener('touchmove', e => {
+      if (e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - tx, dy = e.touches[0].clientY - ty;
+      if (!sw) { if (dx > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) { sw = true; panel.style.transition = 'none'; } else return; }
+      lx = Math.max(0, dx); panel.style.transform = `translateX(${lx}px)`; drawer.style.opacity = String(Math.max(0.15, 1 - lx / 260)); e.preventDefault();
+    }, { passive: false });
+    panel.addEventListener('touchend', () => {
+      if (!sw) return; sw = false; panel.style.transition = ''; drawer.style.opacity = '';
+      if (lx > 70 || (lx > 38 && Date.now() - tt < 260)) closeDrawer(false); else panel.style.transform = '';
+    }, { passive: true });
+    window.addEventListener('popstate', () => {
+      if (skipPop) { skipPop = false; return; }
+      if (!drawer.classList.contains('hidden')) { pushedOverlay = false; closeDrawer(true); }
+      else if (!pModal.classList.contains('hidden')) { pushedOverlay = false; closeModal(true); }
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawer(false); closeModal(false); } });
+
+    initProfiles();
+  })();
+  </script>
+</body>
+</html>
